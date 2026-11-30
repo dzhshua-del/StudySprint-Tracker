@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySprint Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Focus dashboard</p>
+        <h1>StudySprint Tracker</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Total Sessions</span>
+        <strong id="totalSessions">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Minutes</span>
+        <strong id="totalMinutes">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Current Streak</span>
+        <strong id="streakCount">0 days</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">This Week</span>
+        <strong id="weekMinutes">0 min</strong>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card timer-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Focus timer</p>
+            <h2 id="timerLabel">Ready to focus</h2>
+          </div>
+          <span id="timerStatus" class="status-badge">Ready</span>
+        </div>
+        <div id="timerDisplay" class="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timerToggle" class="primary-button" type="button">Start</button>
+          <button id="timerReset" class="secondary-button" type="button">Reset</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">New session</p>
+            <h2>Log a sprint</h2>
+          </div>
+        </div>
+        <form id="sprintForm" class="form-grid">
+          <label>
+            <span>Subject</span>
+            <input type="text" id="subjectInput" placeholder="Python, DSA..." required />
+          </label>
+          <label>
+            <span>Duration</span>
+            <input type="number" id="minutesInput" min="1" max="300" value="25" required />
+          </label>
+          <label class="note-field">
+            <span>Session note</span>
+            <input type="text" id="noteInput" placeholder="What did you accomplish?" required />
+          </label>
+          <button class="primary-button" type="submit">Save sprint</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Progress</p>
+          <h2>Study activity</h2>
+        </div>
+        <div class="filter-group">
+          <input id="searchInput" type="search" placeholder="Search sprints" aria-label="Search sprints" />
+          <select id="periodFilter" aria-label="Filter activity">
+            <option value="all">All time</option>
+            <option value="week">This week</option>
+            <option value="today">Today</option>
+          </select>
+        </div>
+      </div>
+      <div id="activityChart" class="activity-chart" aria-label="Minutes studied over the last seven days"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2>Logged Sprints</h2>
+        </div>
+        <button id="exportButton" class="secondary-button" type="button">Export JSON</button>
+      </div>
+      <ul id="sprintList" class="sprint-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
